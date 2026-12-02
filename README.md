@@ -8,7 +8,7 @@
 
 | جلسه | پوشه | وضعیت / توضیحات |
 | :--- | :--- | :--- |
-| جلسه ۱ | [`session-01`](./session-01) | آماده ثبت تمرین |
+| جلسه ۱ | [`session-01`](./session-01) | ایجاد پروژه `university` و اپلیکیشن `computer` با مسیرهای `Student`، `Profesor` و `Accountant` |
 | جلسه ۲ | [`session-02`](./session-02) | آماده ثبت تمرین |
 | جلسه ۳ | [`session-03`](./session-03) | آماده ثبت تمرین |
 | جلسه ۴ | [`session-04`](./session-04) | آماده ثبت تمرین |

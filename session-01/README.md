@@ -1,3 +1,21 @@
-# جلسه 1
+# جلسه ۱
 
-تمرین‌ها و فعالیت‌های جلسه 1 کارگاه برنامه‌نویسی وب.
+ایجاد پروژه جنگو به نام `university` و اپلیکیشن `computer` (دانشکده کامپیوتر) با مسیرهای زیر:
+
+- `/Computer/Student`
+- `/Computer/Profesor`
+- `/Computer/Accountant`
+
+## نحوه اجرا
+
+```bash
+cd university
+../../.venv/bin/python manage.py runserver
+```
+
+## اجرای تست‌ها
+
+```bash
+cd university
+../../.venv/bin/python manage.py test
+```
