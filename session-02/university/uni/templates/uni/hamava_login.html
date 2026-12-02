@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سامانه آموزشی هماوا - ورود به سیستم</title>
+</head>
+<body>
+    <table width="100%" border="0" cellpadding="12" cellspacing="0" bgcolor="#1e3a5f">
+        <tr>
+            <td>
+                <font color="#ffffff" size="5"><b>سامانه جامع آموزشی دانشگاه (هماوا)</b></font>
+            </td>
+            <td align="left">
+                <font color="#dbeafe" size="2">نیمسال اول تحصیلی | درگاه ورود دانشجویان و اساتید</font>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <table width="100%" border="1" cellpadding="16" cellspacing="8" bordercolor="#cbd5e1">
+        <tr>
+            <!-- ستون سمت راست در حالت راست‌به‌چپ: فرم ورود -->
+            <td width="38%" valign="top" bgcolor="#f8fafc">
+                <h2>ورود به سامانه هماوا</h2>
+                <p>لطفاً شماره دانشجویی و رمز عبور خود را وارد نمایید:</p>
+                <hr>
+                <form method="post" action="">
+                    {% csrf_token %}
+                    <p>
+                        <label for="student_id"><b>شماره دانشجویی:</b></label><br>
+                        <input type="text" id="student_id" name="student_id" size="30" placeholder="مثلاً 401123456" required>
+                    </p>
+                    <p>
+                        <label for="password"><b>رمز عبور:</b></label><br>
+                        <input type="password" id="password" name="password" size="30" placeholder="رمز عبور خود را وارد کنید" required>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="remember_me" name="remember_me">
+                        <label for="remember_me">مرا به خاطر بسپار</label>
+                    </p>
+                    <p>
+                        <button type="submit">ورود به سامانه</button>
+                        <button type="reset">پاک کردن</button>
+                    </p>
+                </form>
+                <hr>
+                <p>
+                    <a href="#">فراموشی رمز عبور</a> |
+                    <a href="#">راهنمای ورود به سامانه</a>
+                </p>
+            </td>
+
+            <!-- ستون سمت چپ در حالت راست‌به‌چپ: اطلاعیه‌ها -->
+            <td width="62%" valign="top" bgcolor="#ffffff">
+                <h2>اطلاعیه‌های آموزشی</h2>
+                <p>آخرین اخبار و اطلاعیه‌های مهم دانشگاه برای کاربران:</p>
+                <hr>
+                <ul>
+                    <li>
+                        <b>اطلاعیه انتخاب واحد نیمسال جدید</b><br>
+                        <small>تاریخ: ۱۴۰۵/۰۹/۱۰</small>
+                        <p>دانشجویان گرامی می‌توانند بر اساس زمان‌بندی اعلام‌شده از طریق همین سامانه نسبت به انتخاب واحد اقدام نمایند.</p>
+                    </li>
+                    <li>
+                        <b>زمان‌بندی حذف و اضافه</b><br>
+                        <small>تاریخ: ۱۴۰۵/۰۹/۰۸</small>
+                        <p>بازه حذف و اضافه از روز شنبه هفته آینده به مدت سه روز فعال خواهد بود.</p>
+                    </li>
+                    <li>
+                        <b>اطلاعیه مهم امنیتی</b><br>
+                        <small>تاریخ: ۱۴۰۵/۰۹/۰۵</small>
+                        <p>لطفاً پس از اولین ورود به سامانه هماوا، نسبت به تغییر رمز عبور پیش‌فرض خود اقدام فرمایید.</p>
+                    </li>
+                    <li>
+                        <b>برنامه کلاس‌های کارگاه برنامه‌نویسی وب</b><br>
+                        <small>تاریخ: ۱۴۰۵/۰۹/۰۱</small>
+                        <p>کلاس‌های کارگاه برنامه‌نویسی وب مطابق برنامه هفتگی در آزمایشگاه کامپیوتر برگزار می‌شود.</p>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+    <center>
+        <small>تمامی حقوق متعلق به سامانه آموزشی هماوا می‌باشد.</small>
+    </center>
+</body>
+</html>
