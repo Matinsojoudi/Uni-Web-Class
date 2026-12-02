@@ -11,7 +11,7 @@
 | جلسه ۱ | [`session-01`](./session-01) | ایجاد پروژه `university` و اپلیکیشن `computer` با مسیرهای `Student`، `Profesor` و `Accountant` |
 | جلسه ۲ | [`session-02`](./session-02) | اپلیکیشن `uni`، مدل‌های استاد و درس، پنل ادمین، رکوردهای shell و صفحه ورود هماوا (HTML خالص) |
 | جلسه ۳ | [`session-03`](./session-03) | نمایش اساتید، دروس و جزئیات درس با Template + طراحی صفحه هماوا با CSS و Tailwind |
-| جلسه ۴ | [`session-04`](./session-04) | آماده ثبت تمرین |
+| جلسه ۴ | [`session-04`](./session-04) | جدول‌های `table-striped` برای همه رکوردها + صفحه هماوا فقط با کارت‌های Bootstrap |
 | جلسه ۵ | [`session-05`](./session-05) | آماده ثبت تمرین |
 | جلسه ۶ | [`session-06`](./session-06) | آماده ثبت تمرین |
 | جلسه ۷ | [`session-07`](./session-07) | آماده ثبت تمرین |
