@@ -13,7 +13,7 @@
 | جلسه ۳ | [`session-03`](./session-03) | نمایش اساتید، دروس و جزئیات درس با Template + طراحی صفحه هماوا با CSS و Tailwind |
 | جلسه ۴ | [`session-04`](./session-04) | جدول‌های `table-striped` برای همه رکوردها + صفحه هماوا فقط با کارت‌های Bootstrap |
 | جلسه ۵ | [`session-05`](./session-05) | تبدیل ویوهای جنگو به `Generic Views` + اپلیکیشن React کارت کتاب (`book-app`) |
-| جلسه ۶ | [`session-06`](./session-06) | آماده ثبت تمرین |
+| جلسه ۶ | [`session-06`](./session-06) | فرم ایجاد استاد و درس با Validatorهای سفارشی + Routing جزئیات کتاب در React |
 | جلسه ۷ | [`session-07`](./session-07) | آماده ثبت تمرین |
 | جلسه ۸ | [`session-08`](./session-08) | آماده ثبت تمرین |
 | جلسه ۹ | [`session-09`](./session-09) | آماده ثبت تمرین |

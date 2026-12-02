@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه جامع آموزشی هم آوا</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <div class="container py-4 flex-grow-1">
+        <!-- هدر صفحه -->
+        <div class="row align-items-center mb-4 gy-3">
+            <div class="col-md-3 d-flex align-items-center gap-2">
+                <span class="badge bg-primary rounded-pill p-2">دانشگاه ارومیه</span>
+                <span class="text-muted small" dir="ltr">Urmia University</span>
+            </div>
+            <div class="col-md-6 text-center">
+                <h1 class="h4 text-primary fw-bold mb-0">سامانه جامع آموزشی هم آوا</h1>
+            </div>
+            <div class="col-md-3 d-flex justify-content-md-end gap-2">
+                <a href="{% url 'uni:records_list' %}" class="btn btn-sm btn-outline-primary">جدول رکوردها</a>
+                <a href="{% url 'uni:professors_list' %}" class="btn btn-sm btn-outline-secondary">لیست اساتید</a>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        (fa-IR)
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item active" href="#">فارسی (fa-IR)</a></li>
+                        <li><a class="dropdown-item" href="#">English (en-US)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش اصلی سه ستونه با کارت‌های Bootstrap -->
+        <div class="row g-3 align-items-stretch">
+
+            <!-- کارت سمت راست: ورود به سامانه -->
+            <div class="col-lg-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white text-center fw-bold text-primary py-3">
+                        ورود به سامانه
+                    </div>
+                    <div class="card-body">
+                        <form method="post" action="" autocomplete="off">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="username" class="form-label small text-muted">نام کاربری</label>
+                                <input id="username" name="Username" type="text" class="form-control" placeholder="نام کاربری" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label small text-muted">کلمه عبور</label>
+                                <input id="password" name="Password" type="password" class="form-control" placeholder="کلمه عبور" required>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="persistCookie" name="PersistCookie">
+                                <label class="form-check-label small text-secondary" for="persistCookie">
+                                    مرا به خاطر بسپار
+                                </label>
+                            </div>
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary fw-bold">ورود</button>
+                            </div>
+                            <div class="text-center mb-3">
+                                <a href="#" class="small fw-bold text-decoration-none">
+                                    نام کاربری/کلمه عبور خود را فراموش کرده اید؟
+                                </a>
+                            </div>
+                            <div class="d-grid">
+                                <a href="#" class="btn btn-outline-secondary btn-sm fw-bold">
+                                    ورود از طریق پنجره واحد خدمات هوشمند دانشگاهی
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 text-muted small" dir="ltr">
+                        Build Number: 0301ff07-483
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت وسط: ثبت‌نام پذیرفته‌شدگان -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white text-center fw-bold text-primary py-3">
+                        ثبت‌نام پذیرفته‌شدگان
+                    </div>
+                    <div class="card-body d-flex flex-column gap-3">
+                        <div class="card bg-success text-white border-0 shadow-sm">
+                            <div class="card-body">
+                                <h2 class="h6 fw-bold lh-base mb-3">
+                                    ورود به سامانه ثبت نام اینترنتی کاردانی، کارشناسی و دکتری عمومی دامپزشکی 1405 (کلیک کنید)-ورودی مهر و بهمن ماه
+                                </h2>
+                                <p class="small mb-1"><strong>تاریخ شروع:</strong> 1405/08/30 14:00</p>
+                                <p class="small mb-0"><strong>تاریخ پایان:</strong> 1405/09/13 23:30</p>
+                            </div>
+                        </div>
+
+                        <div class="card bg-success text-white border-0 shadow-sm">
+                            <div class="card-body">
+                                <h2 class="h6 fw-bold lh-base mb-3">
+                                    ثبت نام &quot;مرکز شهید باکری میاندوآب&quot; 1405
+                                </h2>
+                                <p class="small mb-1"><strong>تاریخ شروع:</strong> 1405/09/01 11:00</p>
+                                <p class="small mb-0"><strong>تاریخ پایان:</strong> 1405/09/13 23:30</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت سمت چپ: اطلاعیه -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white text-center fw-bold text-primary py-3">
+                        اطلاعیه
+                    </div>
+                    <div class="card-body">
+                        <div class="accordion" id="notificationsAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed text-primary fw-medium" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#notifOne">
+                                        قابل توجه دانشجویان عزیز در خصوص حضور و غیاب دروس
+                                    </button>
+                                </h2>
+                                <div id="notifOne" class="accordion-collapse collapse" data-bs-parent="#notificationsAccordion">
+                                    <div class="accordion-body small lh-lg">
+                                        با توجه به صراحت آیین‌نامه آموزشی، در صورت غیبت بیش از سه شانزدهم جلسات در هر درس، نمره صفر ثبت خواهد شد.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed text-primary fw-medium" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#notifTwo">
+                                        راهنمای تصویری انواع درخواست های سامانه هم آوا
+                                    </button>
+                                </h2>
+                                <div id="notifTwo" class="accordion-collapse collapse" data-bs-parent="#notificationsAccordion">
+                                    <div class="accordion-body small lh-lg">
+                                        جهت مشاهده راهنمای تصویری درخواست‌های سامانه هم‌آوا به پورتال آموزشی دانشگاه مراجعه نمایید.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed text-primary fw-medium" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#notifThree">
+                                        آیین نامه ها و شیوه نامه های آموزشی دانشگاه برای تمامی مقاطع تحصیلی کاردانی، کارشناسی، کارشناسی ارشد و دکتری تخصصی
+                                    </button>
+                                </h2>
+                                <div id="notifThree" class="accordion-collapse collapse" data-bs-parent="#notificationsAccordion">
+                                    <div class="accordion-body small lh-lg">
+                                        آیین‌نامه‌ها و شیوه‌نامه‌های آموزشی دانشگاه برای تمامی مقاطع تحصیلی در بخش مستندات آموزشی قرار دارد.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed text-primary fw-medium" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#notifFour">
+                                        ماده 26 قانون حمایت از خانواده و جوانی جمعیت
+                                    </button>
+                                </h2>
+                                <div id="notifFour" class="accordion-collapse collapse" data-bs-parent="#notificationsAccordion">
+                                    <div class="accordion-body small lh-lg">
+                                        متن و بخشنامه ماده ۲۶ قانون حمایت از خانواده و جوانی جمعیت جهت اطلاع دانشجویان در دسترس است.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- فوتر -->
+    <footer class="bg-white border-top py-2 px-4 small text-muted d-flex justify-content-between" dir="ltr">
+        <span>Standard Edition(4.6)</span>
+        <a href="http://samasoft.net" target="_blank" rel="noopener" class="text-decoration-none fw-bold text-secondary">
+            نرم افزاری سما سامانه
+        </a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
