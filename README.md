@@ -15,7 +15,7 @@
 | جلسه ۵ | [`session-05`](./session-05) | تبدیل ویوهای جنگو به `Generic Views` + اپلیکیشن React کارت کتاب (`book-app`) |
 | جلسه ۶ | [`session-06`](./session-06) | فرم ایجاد استاد و درس با Validatorهای سفارشی + Routing جزئیات کتاب در React |
 | جلسه ۷ | [`session-07`](./session-07) | اسلایدر کارت کتاب در React با `useState` و `useEffect` و باز/بسته‌شدن توضیحات |
-| جلسه ۸ | [`session-08`](./session-08) | آماده ثبت تمرین |
+| جلسه ۸ | [`session-08`](./session-08) | CRUD کامل با Class-Based Views، محدودیت لاگین برای ویرایش/حذف و `base.html` مشترک |
 | جلسه ۹ | [`session-09`](./session-09) | آماده ثبت تمرین |
 | جلسه ۱۰ | [`session-10`](./session-10) | آماده ثبت تمرین |
 | جلسه ۱۱ | [`session-11`](./session-11) | آماده ثبت تمرین |
