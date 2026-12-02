@@ -1,0 +1,54 @@
+body {
+    font-family: "Vazirmatn", "B Yekan", "Tahoma", sans-serif;
+    background-color: #f4f6f9;
+    color: #2c3e50;
+}
+
+.sama-header-title {
+    color: #5b9bd5;
+    font-weight: 700;
+}
+
+.sama-box {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.sama-box-header {
+    border-bottom: 1px solid #e5e7eb;
+    color: #4a6fa5;
+}
+
+.enrollment-block {
+    background-color: #68ae00;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.enrollment-block:hover {
+    background-color: #4e8300;
+    transform: translateY(-1px);
+}
+
+.notification-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    background-color: #ffffff;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.notification-card:hover {
+    background-color: #f8fafc;
+    border-color: #93c5fd;
+}
+
+.usw-btn {
+    border: 1px solid #9ca3af;
+    transition: background-color 0.2s ease;
+}
+
+.usw-btn:hover {
+    background-color: #e5e7eb;
+}

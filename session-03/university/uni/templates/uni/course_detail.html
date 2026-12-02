@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات درس {{ course.title }} - هم آوا</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'uni/css/hamava.css' %}">
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <h1 class="text-lg sm:text-xl sama-header-title">سامانه جامع آموزشی هم آوا</h1>
+                <p class="text-xs text-slate-500">مشخصات کامل درس</p>
+            </div>
+            <nav class="flex items-center gap-3 text-sm">
+                <a href="{% url 'uni:professor_courses' course.professor.pk %}" class="px-3 py-1.5 rounded border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                    بازگشت به دروس استاد
+                </a>
+                <a href="{% url 'uni:professors_list' %}" class="px-3 py-1.5 rounded bg-sky-600 text-white hover:bg-sky-700 transition">
+                    لیست اساتید
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8">
+        <div class="sama-box p-6 space-y-6">
+            <div class="sama-box-header pb-3 flex items-center justify-between">
+                <h2 class="text-xl font-bold text-slate-800">{{ course.title }}</h2>
+                <span class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">
+                    کد درس: {{ course.code }}
+                </span>
+            </div>
+
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded bg-slate-50 border border-slate-200">
+                    <dt class="text-slate-500 mb-1">عنوان درس</dt>
+                    <dd class="font-bold text-slate-800">{{ course.title }}</dd>
+                </div>
+                <div class="p-4 rounded bg-slate-50 border border-slate-200">
+                    <dt class="text-slate-500 mb-1">کد درس</dt>
+                    <dd class="font-bold text-slate-800">{{ course.code }}</dd>
+                </div>
+                <div class="p-4 rounded bg-slate-50 border border-slate-200">
+                    <dt class="text-slate-500 mb-1">تعداد واحد</dt>
+                    <dd class="font-bold text-slate-800">{{ course.units }} واحد</dd>
+                </div>
+                <div class="p-4 rounded bg-slate-50 border border-slate-200">
+                    <dt class="text-slate-500 mb-1">استاد ارائه‌دهنده</dt>
+                    <dd class="font-bold">
+                        <a href="{% url 'uni:professor_courses' course.professor.pk %}" class="text-sky-700 hover:underline">
+                            {{ course.professor.first_name }} {{ course.professor.last_name }}
+                        </a>
+                    </dd>
+                </div>
+                <div class="p-4 rounded bg-slate-50 border border-slate-200 sm:col-span-2">
+                    <dt class="text-slate-500 mb-1">دانشکده</dt>
+                    <dd class="font-bold text-slate-800">{{ course.professor.department }}</dd>
+                </div>
+            </dl>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه جامع آموزشی هم آوا</title>
+    <meta name="description" content="سامانه جامع آموزشی هم آوا, Hamava, هم آوا">
+    <meta name="theme-color" content="#67aae4">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'uni/css/hamava.css' %}">
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#f4f6f9]">
+
+    <div class="w-full max-w-7xl mx-auto px-4 pt-6 pb-8">
+        <!-- نوار بالای صفحه: لوگوی دانشگاه ارومیه، عنوان سامانه و انتخاب زبان -->
+        <header class="grid grid-cols-1 md:grid-cols-12 items-center gap-4 mb-6">
+            <div class="md:col-span-3 flex items-center gap-2 justify-start">
+                <div class="flex items-center gap-2 text-[#5b9bd5]">
+                    <svg class="w-12 h-12 shrink-0" viewBox="0 0 64 64" fill="none">
+                        <path d="M32 8C26 16 14 20 12 34C18 30 24 30 32 38C40 30 46 30 52 34C50 20 38 16 32 8Z" fill="#7ec2f3"/>
+                        <path d="M10 38C18 35 25 38 32 46C39 38 46 35 54 38C50 48 41 53 32 56C23 53 14 48 10 38Z" fill="#5b9bd5"/>
+                        <circle cx="32" cy="18" r="3" fill="#ffffff"/>
+                    </svg>
+                    <div class="leading-tight">
+                        <div class="text-sm font-bold text-[#5b9bd5]">دانشگاه ارومیه</div>
+                        <div class="text-[11px] text-[#7eaee0]" dir="ltr">Urmia University</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-6 text-center">
+                <h1 class="text-xl sm:text-2xl sama-header-title" title="Hamava version [1.0.9828.18642]">
+                    سامانه جامع آموزشی هم آوا
+                </h1>
+            </div>
+
+            <div class="md:col-span-3 flex items-center justify-end gap-2">
+                <a href="{% url 'uni:professors_list' %}"
+                   class="text-xs px-2.5 py-1.5 rounded bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 transition">
+                    لیست اساتید و دروس
+                </a>
+                <button type="button"
+                        class="inline-flex items-center gap-1.5 text-xs bg-white border border-slate-300 rounded px-2.5 py-1.5 text-slate-700 shadow-sm hover:bg-slate-50">
+                    <span>&#9662;</span>
+                    <span dir="ltr">(fa-IR)</span>
+                    <svg class="w-3.5 h-3.5 text-slate-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3 3a1 1 0 011-1h10.586a1 1 0 01.707 1.707L13 6l2.293 2.293A1 1 0 0114.586 10H5v7a1 1 0 11-2 0V3z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- بخش اصلی سه ستونه مشابه صفحه اصلی هماوا -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+            <!-- ستون راست: ورود به سامانه -->
+            <section class="lg:col-span-3 sama-box flex flex-col justify-between p-4 relative">
+                <div>
+                    <div class="sama-box-header pb-2.5 mb-5 flex items-center justify-center gap-2 text-base font-semibold">
+                        <svg class="w-5 h-5 text-[#4a6fa5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                        </svg>
+                        <span>ورود به سامانه</span>
+                    </div>
+
+                    <form method="post" action="" autocomplete="off" class="space-y-3.5">
+                        {% csrf_token %}
+                        <div class="flex items-center gap-2">
+                            <label for="username" class="text-slate-400 shrink-0" title="نام کاربری">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                </svg>
+                            </label>
+                            <input id="username" name="Username" type="text" placeholder="نام کاربری" required
+                                   class="w-full px-3 py-2 text-sm border border-slate-300 rounded bg-white focus:outline-none focus:border-sky-500">
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <label for="password" class="text-slate-400 shrink-0" title="کلمه عبور">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </label>
+                            <input id="password" name="Password" type="password" placeholder="کلمه عبور" required
+                                   class="w-full px-3 py-2 text-sm border border-slate-300 rounded bg-white focus:outline-none focus:border-sky-500">
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-1">
+                            <input id="persist_cookie" name="PersistCookie" type="checkbox"
+                                   class="w-4 h-4 text-blue-600 border-slate-300 rounded">
+                            <label for="persist_cookie" class="text-xs text-slate-600 cursor-pointer">
+                                مرا به خاطر بسپار
+                            </label>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-2.5 bg-[#007bff] hover:bg-[#0069d9] text-white text-sm font-bold rounded shadow-sm transition">
+                            ورود
+                        </button>
+
+                        <div class="text-center pt-1">
+                            <a href="#" class="text-xs font-bold text-[#2b6cb0] hover:underline">
+                                نام کاربری/کلمه عبور خود را فراموش کرده اید؟
+                            </a>
+                        </div>
+
+                        <div class="pt-3">
+                            <a href="#"
+                               class="usw-btn block w-full text-center text-xs font-bold text-slate-700 bg-slate-50 rounded py-2.5 px-2 leading-relaxed">
+                                ورود از طریق پنجره واحد خدمات هوشمند دانشگاهی
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="mt-8 pt-2 text-[11px] text-[#9eb1c5] flex items-center gap-1" dir="ltr">
+                    <span>&#9881;</span>
+                    <span>Build Number: 0301ff07-483</span>
+                </div>
+            </section>
+
+            <!-- ستون وسط: ثبت‌نام پذیرفته‌شدگان -->
+            <section class="lg:col-span-4 sama-box p-4">
+                <div class="sama-box-header pb-2.5 mb-5 text-center text-base font-semibold">
+                    <span>ثبت‌نام پذیرفته‌شدگان</span>
+                </div>
+
+                <div class="space-y-4 px-2">
+                    <a href="#" class="block enrollment-block rounded p-4 text-white">
+                        <h2 class="text-base font-bold leading-7 mb-3">
+                            ورود به سامانه ثبت نام اینترنتی کاردانی، کارشناسی و دکتری عمومی دامپزشکی 1405 (کلیک کنید)-ورودی مهر و بهمن ماه
+                        </h2>
+                        <div class="flex items-end justify-between gap-2">
+                            <div class="text-xs space-y-1">
+                                <p><b>تاریخ شروع</b> <span>1405/08/30 14:00</span></p>
+                                <p><b>تاریخ پایان</b> <span>1405/09/13 23:30</span></p>
+                            </div>
+                            <span class="w-11 h-11 rounded-full bg-white text-[#68ae00] flex items-center justify-center shrink-0 shadow">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="block enrollment-block rounded p-4 text-white">
+                        <h2 class="text-base font-bold leading-7 mb-3">
+                            ثبت نام &quot;مرکز شهید باکری میاندوآب&quot; 1405
+                        </h2>
+                        <div class="flex items-end justify-between gap-2">
+                            <div class="text-xs space-y-1">
+                                <p><b>تاریخ شروع</b> <span>1405/09/01 11:00</span></p>
+                                <p><b>تاریخ پایان</b> <span>1405/09/13 23:30</span></p>
+                            </div>
+                            <span class="w-11 h-11 rounded-full bg-white text-[#68ae00] flex items-center justify-center shrink-0 shadow">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ستون چپ: اطلاعیه‌ها -->
+            <section class="lg:col-span-5 sama-box p-4">
+                <div class="sama-box-header pb-2.5 mb-5 flex items-center justify-center gap-2 text-base font-semibold">
+                    <svg class="w-5 h-5 text-[#4a6fa5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                    </svg>
+                    <span>اطلاعیه</span>
+                </div>
+
+                <div class="space-y-2.5">
+                    <details class="notification-card p-3 cursor-pointer">
+                        <summary class="text-xs sm:text-sm font-medium text-[#2b6cb0] list-none">
+                            قابل توجه دانشجویان عزیز در خصوص حضور و غیاب دروس
+                        </summary>
+                        <div class="mt-3 pt-2 border-t border-slate-100 text-xs text-slate-700 leading-6 text-justify">
+                            <p class="text-center font-bold mb-1">بسمه تعالی</p>
+                            <p>
+                                با توجه به صراحت آیین‌نامه آموزشی مبنی بر اینکه اگر دانشجو در طول نیمسال تحصیلی در یک درس بیش از سه شانزدهم جلسات غیبت داشته باشد نمره صفر برای آن درس ثبت خواهد شد، دانشجویان گرامی نسبت به حضور منظم در کلاس‌های درس اهتمام جدی داشته باشند.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="notification-card p-3 cursor-pointer">
+                        <summary class="text-xs sm:text-sm font-medium text-[#2b6cb0] list-none">
+                            راهنمای تصویری انواع درخواست های سامانه هم آوا
+                        </summary>
+                        <div class="mt-3 pt-2 border-t border-slate-100 text-xs text-slate-700 leading-6">
+                            جهت مشاهده راهنمای تصویری درخواست‌های سامانه هم آوا به بخش راهنمای پورتال آموزشی دانشگاه مراجعه فرمایید.
+                        </div>
+                    </details>
+
+                    <details class="notification-card p-3 cursor-pointer">
+                        <summary class="text-xs sm:text-sm font-medium text-[#2b6cb0] list-none">
+                            آیین نامه ها و شیوه نامه های آموزشی دانشگاه برای تمامی مقاطع تحصیلی کاردانی، کارشناسی، کارشناسی ارشد و دکتری تخصصی
+                        </summary>
+                        <div class="mt-3 pt-2 border-t border-slate-100 text-xs text-slate-700 leading-6 text-justify">
+                            آیین‌نامه‌ها و شیوه‌نامه‌های آموزشی دانشگاه برای تمامی مقاطع تحصیلی در بخش مستندات آموزشی قرار داده شده است.
+                        </div>
+                    </details>
+
+                    <details class="notification-card p-3 cursor-pointer">
+                        <summary class="text-xs sm:text-sm font-medium text-[#2b6cb0] list-none">
+                            ماده 26 قانون حمایت از خانواده و جوانی جمعیت
+                        </summary>
+                        <div class="mt-3 pt-2 border-t border-slate-100 text-xs text-slate-700 leading-6">
+                            متن و بخشنامه ماده ۲۶ قانون حمایت از خانواده و جوانی جمعیت جهت اطلاع دانشجویان محترم در دسترس است.
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- فوتر صفحه -->
+    <footer class="w-full px-6 py-3 text-xs text-slate-600 flex items-center justify-between" dir="ltr">
+        <div>Standard Edition(4.6)</div>
+        <div class="flex items-center gap-2">
+            <a href="http://samasoft.net" target="_blank" rel="noopener" class="font-bold text-slate-700 hover:underline">
+                نرم افزاری سما سامانه
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
