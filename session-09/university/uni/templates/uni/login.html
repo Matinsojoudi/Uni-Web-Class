@@ -1,0 +1,38 @@
+{% extends "uni/base.html" %}
+
+{% block title %}ورود کاربر - هم آوا{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h2 class="h5 text-primary fw-bold mb-0">ورود به حساب کاربری</h2>
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">برای ویرایش یا حذف رکوردهای اساتید و دروس ابتدا وارد شوید.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    {% if form.errors %}
+                        <div class="alert alert-danger small">نام کاربری یا رمز عبور نادرست است.</div>
+                    {% endif %}
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label fw-bold">نام کاربری</label>
+                        <input type="text" name="username" id="id_username" class="form-control" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_password" class="form-label fw-bold">رمز عبور</label>
+                        <input type="password" name="password" id="id_password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold mb-3">ورود</button>
+                    <div class="text-center">
+                        <a href="{% url 'uni:password_reset' %}" class="small text-decoration-none">
+                            رمز عبور خود را فراموش کرده‌اید؟ (بازیابی با ایمیل)
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

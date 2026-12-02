@@ -1,0 +1,107 @@
+{% extends "uni/base.html" %}
+
+{% block title %}جدول رکوردهای سامانه - هم آوا{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+        <h2 class="h5 text-primary fw-bold mb-0">جدول اساتید</h2>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary rounded-pill">{{ professors|length }} رکورد</span>
+            <a href="{% url 'uni:professor_create' %}" class="btn btn-sm btn-primary">+ افزودن استاد</a>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover align-middle mb-0">
+                <thead class="table-primary">
+                    <tr>
+                        <th>#</th>
+                        <th>کد استادی</th>
+                        <th>نام و نام خانوادگی</th>
+                        <th>دانشکده</th>
+                        <th>تعداد دروس</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for professor in professors %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ professor.professor_code }}</td>
+                            <td>
+                                <a href="{% url 'uni:professor_courses' professor.pk %}" class="fw-bold text-decoration-none">
+                                    {{ professor.first_name }} {{ professor.last_name }}
+                                </a>
+                            </td>
+                            <td>{{ professor.department }}</td>
+                            <td>{{ professor.courses.count }}</td>
+                            <td class="text-nowrap">
+                                <a href="{% url 'uni:professor_update' professor.pk %}" class="btn btn-sm btn-outline-warning">ویرایش</a>
+                                <a href="{% url 'uni:professor_delete' professor.pk %}" class="btn btn-sm btn-outline-danger">حذف</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">رکوردی برای اساتید ثبت نشده است.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+        <h2 class="h5 text-primary fw-bold mb-0">جدول دروس</h2>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-success rounded-pill">{{ courses|length }} رکورد</span>
+            <a href="{% url 'uni:course_create' %}" class="btn btn-sm btn-success">+ افزودن درس</a>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover align-middle mb-0">
+                <thead class="table-success">
+                    <tr>
+                        <th>#</th>
+                        <th>کد درس</th>
+                        <th>عنوان درس</th>
+                        <th>تعداد واحد</th>
+                        <th>استاد</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ course.code }}</td>
+                            <td>
+                                <a href="{% url 'uni:course_detail' course.pk %}" class="fw-bold text-decoration-none">
+                                    {{ course.title }}
+                                </a>
+                            </td>
+                            <td>{{ course.units }} واحد</td>
+                            <td>
+                                <a href="{% url 'uni:professor_courses' course.professor.pk %}" class="text-decoration-none">
+                                    {{ course.professor.first_name }} {{ course.professor.last_name }}
+                                </a>
+                            </td>
+                            <td class="text-nowrap">
+                                <a href="{% url 'uni:course_update' course.pk %}" class="btn btn-sm btn-outline-warning">ویرایش</a>
+                                <a href="{% url 'uni:course_delete' course.pk %}" class="btn btn-sm btn-outline-danger">حذف</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">رکوردی برای دروس ثبت نشده است.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

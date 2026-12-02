@@ -1,0 +1,25 @@
+{% extends "uni/base.html" %}
+
+{% block title %}حذف درس - هم آوا{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white py-3">
+                <h2 class="h5 fw-bold mb-0">تایید حذف درس</h2>
+            </div>
+            <div class="card-body">
+                <p class="mb-4">
+                    آیا از حذف درس <strong>{{ course.title }}</strong> (کد: {{ course.code }}) مطمئن هستید؟
+                </p>
+                <form method="post" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger fw-bold">بله، حذف شود</button>
+                    <a href="{% url 'uni:courses_list' %}" class="btn btn-outline-secondary">انصراف</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
